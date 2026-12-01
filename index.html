@@ -820,7 +820,7 @@
     btnEn.addEventListener('click', () => setLang('en'));
     btnKo.addEventListener('click', () => setLang('ko'));
     let saved = 'en';
-    try { saved = localStorage.getItem('gabi-lang') || (navigator.language?.startsWith('ko') ? 'ko' : 'en'); } catch {}
+    try { saved = localStorage.getItem('gabi-lang') || 'en'; } catch {}
     setLang(saved);
 
     /* ---------- long program text: open on wide screens ---------- */

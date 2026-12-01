@@ -35,7 +35,7 @@
 - 데스크톱(≥880px) 2단: 좌측 제목 sticky + 우측 본문. 모바일 1단.
 
 ## 현재 사이트 구성 (`index.html`, 단일 파일)
-- **EN/KO 토글**(우상단, `aria-pressed`, localStorage 기억, 첫 방문은 브라우저 언어). 텍스트 `.en`/`.ko` span, placeholder `data-ph-en/ko`, option `data-en/ko`.
+- **EN/KO 토글**(우상단, `aria-pressed`, localStorage 기억, **기본 EN**(브라우저 언어 자동 선택 안 함)). 텍스트 `.en`/`.ko` span, placeholder `data-ph-en/ko`, option `data-en/ko`.
 - 섹션: 히어로(로고·태그라인·오선지·프로그램 링크) · **About** · **Piano**(+수강료 $37/30분~, 패키지 10%) · **Art**(+수강료 $37/회, 재료비 정책) · **One Day Art Workshops**(요일 스트립 목/토/일, 운영 안내 dl, 디파짓 이메일) · **Visit**(지도+주소) · **Contact**(Instagram·이메일 + 폼) · 푸터(로고·주소·Instagram·이메일).
 - 피아노·미술 긴 설명은 `<details>` "Read more"(모바일 접힘, 데스크톱 JS로 펼침).
 - **플로팅 하단 메뉴** 6항목(About·Piano·Art·Workshop·Visit·Contact): 히어로 지나면 등장(`inert` 토글), 스크롤스파이 = CSS `scroll-target-group` + `:target-current`(Chrome 140+), 그 외 IntersectionObserver 폴백, `aria-current` 동기화, 활성 항목 자동 가운데 정렬.
