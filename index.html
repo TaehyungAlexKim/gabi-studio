@@ -133,7 +133,7 @@
     .staff { display: block; width: 100%; height: clamp(70px, 11vw, 130px); margin-top: clamp(28px, 5vw, 48px); color: var(--accent); overflow: visible; }
     .staff path { fill: none; stroke: currentColor; stroke-width: 1.1; vector-effect: non-scaling-stroke; stroke-linecap: round; }
     .staff .note { fill: var(--ink); stroke: none; }
-    @media (max-width: 600px) { .staff .note { display: none; } }
+    @media (max-width: 600px) { .staff { display: none; } }
     @media (prefers-reduced-motion: no-preference) {
       .staff path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.9s cubic-bezier(.45,.05,.2,1) forwards; }
       .staff path:nth-child(2) { animation-delay: .08s; }
