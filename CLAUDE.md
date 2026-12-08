@@ -39,11 +39,12 @@
 - 섹션: 히어로(로고·태그라인·오선지·프로그램 링크) · **About** · **Piano**(+수강료 $37/30분~, 패키지 10%) · **Art**(+수강료 $37/회, 재료비 정책) · **One Day Art Workshops**(요일 스트립 목/토/일, 운영 안내 dl, 디파짓 이메일) · **Visit**(지도+주소) · **Contact**(Instagram·이메일 + 폼) · 푸터(로고·주소·Instagram·이메일).
 - 피아노·미술 긴 설명은 `<details>` "Read more"(모바일 접힘, 데스크톱 JS로 펼침).
 - **플로팅 하단 메뉴** 6항목(About·Piano·Art·Workshop·Visit·Contact): 히어로 지나면 등장(`inert` 토글), 스크롤스파이 = CSS `scroll-target-group` + `:target-current`(Chrome 140+), 그 외 IntersectionObserver 폴백, `aria-current` 동기화, 활성 항목 자동 가운데 정렬.
-- **문의 폼**(Formsubmit AJAX 별칭 `dc8822359e8161279e6a2414f2114f51`, Gmail 전송):
+- **문의 폼**(Web3Forms `https://api.web3forms.com/submit`, 숨은 `access_key` 필드 — 공개용 키라 소스 노출 OK, 선생님 Gmail로 전송, 무료 월 250건. 2026-12-08 Formsubmit 장애로 교체):
+  - 키는 gabistudio.ca 도메인 제한으로 보임 → localhost·헤드리스 브라우저 테스트는 CORS 차단. **실제 브라우저로 라이브 사이트에서 테스트**할 것.
   - 관심 프로그램 라디오 4개: Piano / Art / Piano & Art / One Day Workshop. "문의하기" 링크(`data-interest`)가 해당 항목을 미리 선택.
   - 레슨 fieldset: 학생 이름* · 나이 · 학년 · 경험(라디오 칩) · 레벨·비고.
   - 워크숍 fieldset: 이름* · 관심 프로젝트 · 나이*(min 12) · 인원(1–6, 5·6 Private group) · 희망 날짜·시작 시간(텍스트) · 문의 내용.
-  - 공통: 이메일* · 전화번호. 안 쓰는 fieldset은 `hidden`+`disabled`라 전송·검증 제외. `_subject`가 레슨/워크숍에 따라 바뀜.
+  - 공통: 이메일* · 전화번호. 안 쓰는 fieldset은 `hidden`+`disabled`라 전송·검증 제외. 숨은 `subject`(id `f-subject`)가 레슨/워크숍에 따라 바뀜, 스팸 방지 `botcheck` 체크박스(숨김).
   - 검증: `:user-invalid`(입력 후에만 오류 표시) + `aria-invalid`/`aria-describedby` 동기화, EN/KO 오류 문구.
 - **이메일 노출 = Cloudflare Email Address Obfuscation**(2026-11-30 사용자 결정 C): 소스(PUBLIC repo)에는 평문 mailto가 있고, CF 프록시가 서빙 시 난독화. CF 대시보드 Scrape Shield에서 켜져 있어야 함 — 라이브 HTML에 `/cdn-cgi/l/email-protection`이 보이면 정상.
 - 방문 카운터: GoatCounter — `<head>`에 **주석 처리된 자리표시**만 있음(코드 미정).
