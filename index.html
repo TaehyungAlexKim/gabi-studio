@@ -129,21 +129,6 @@
     }
     body.lang-ko .tagline { font-style: normal; font-size: clamp(1.1rem, 1rem + .6vw, 1.35rem); line-height: 1.6; max-width: 24em; }
 
-    /* the staff: five lines that start as a music staff and loosen into brush strokes */
-    .staff { display: block; width: 100%; height: clamp(70px, 11vw, 130px); margin-top: clamp(28px, 5vw, 48px); color: var(--accent); overflow: visible; }
-    .staff path { fill: none; stroke: currentColor; stroke-width: 1.1; vector-effect: non-scaling-stroke; stroke-linecap: round; }
-    .staff .note { fill: var(--ink); stroke: none; }
-    @media (max-width: 600px) { .staff { display: none; } }
-    @media (prefers-reduced-motion: no-preference) {
-      .staff path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.9s cubic-bezier(.45,.05,.2,1) forwards; }
-      .staff path:nth-child(2) { animation-delay: .08s; }
-      .staff path:nth-child(3) { animation-delay: .16s; }
-      .staff path:nth-child(4) { animation-delay: .24s; }
-      .staff path:nth-child(5) { animation-delay: .32s; }
-      .staff .note { opacity: 0; animation: appear .5s ease-out 1.5s forwards; }
-      @keyframes draw { to { stroke-dashoffset: 0; } }
-      @keyframes appear { to { opacity: 1; } }
-    }
     .hero-programs {
       display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px;
       margin: clamp(26px, 4vw, 40px) auto 0; padding: 0; list-style: none;
@@ -151,6 +136,10 @@
     }
     .hero-programs a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line-strong); padding-bottom: 2px; }
     .hero-programs a:hover { color: var(--accent-deep); border-color: var(--accent-deep); }
+    @media (max-width: 600px) {
+      .hero-programs { font-size: .86rem; gap: 8px 18px; }
+      .hero-programs a { border-bottom: 0; padding-bottom: 0; }
+    }
     .hero-place { margin: 18px 0 0; font-size: 0.92rem; color: var(--muted); }
 
     /* ---- about ---- */
@@ -418,17 +407,6 @@
           <span class="ko">아이들의 깊은 감성과 무한한 창의력이 피어나는 곳.</span>
         </p>
       </div>
-
-      <svg class="staff" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
-        <path pathLength="1" d="M0 28 H560 C700 28 760 14 860 18 S1040 4 1200 -6" />
-        <path pathLength="1" d="M0 44 H560 C700 44 770 36 870 40 S1050 34 1200 30" />
-        <path pathLength="1" d="M0 60 H560 C700 60 780 58 880 62 S1060 66 1200 64" />
-        <path pathLength="1" d="M0 76 H560 C700 76 770 84 870 84 S1050 98 1200 100" />
-        <path pathLength="1" d="M0 92 H560 C700 92 760 108 860 106 S1040 124 1200 134" />
-        <ellipse class="note" cx="214" cy="68" rx="7.5" ry="5.6" transform="rotate(-20 214 68)" />
-        <ellipse class="note" cx="318" cy="52" rx="7.5" ry="5.6" transform="rotate(-20 318 52)" />
-        <ellipse class="note" cx="422" cy="36" rx="7.5" ry="5.6" transform="rotate(-20 422 36)" />
-      </svg>
 
       <div class="wrap">
         <ul class="hero-programs">

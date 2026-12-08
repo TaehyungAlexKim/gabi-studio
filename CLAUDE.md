@@ -31,12 +31,12 @@
 - 색: 아이보리 `#fbfaf7` 배경, 소프트 차콜 `#33322e`, 더스티 블루 `#7f97a6`(장식) / `#557083`(텍스트·활성 상태, 대비 확보용), 워크숍 띠 `#f3f1eb`. 순검정 미사용.
 - 폰트: EN 제목 Cormorant Garamond / EN 본문 Nunito Sans(400) / KO Nanum Myeongjo + Noto Sans KR / 손글씨 포인트 Caveat. 언어별 폰트는 `--head`/`--body` 변수로 전환.
 - 로고: `assets/logo.png`(흰 배경 → `mix-blend-mode: multiply`로 아이보리에 녹임, `object-fit`으로 여백 크롭). 원본 `assets/logos/`.
-- 시그니처: 히어로 아래 **오선지 5줄이 오른쪽으로 갈수록 붓자국처럼 풀리는 SVG**(음악→미술). 페이지 로드 시 한 번 그려짐(reduced-motion이면 정지). 그 외 장식 모션 없음.
+- 히어로 오선지 SVG는 **2026-12-08 선생님 요청으로 전체 삭제**(모바일·데스크톱). 장식 모션 없음.
 - 데스크톱(≥880px) 2단: 좌측 제목 sticky + 우측 본문. 모바일 1단.
 
 ## 현재 사이트 구성 (`index.html`, 단일 파일)
 - **EN/KO 토글**(우상단, `aria-pressed`, localStorage 기억, **기본 EN**(브라우저 언어 자동 선택 안 함)). 텍스트 `.en`/`.ko` span, placeholder `data-ph-en/ko`, option `data-en/ko`.
-- 섹션: 히어로(로고·태그라인·오선지·프로그램 링크) · **About** · **Piano**(+수강료 $37/30분~, 패키지 10%) · **Art**(+수강료 $37/회, 재료비 정책) · **One Day Art Workshops**(요일 스트립 목/토/일, 운영 안내 dl, 디파짓 이메일) · **Visit**(지도+주소) · **Contact**(Instagram·이메일 + 폼) · 푸터(로고·주소·Instagram·이메일).
+- 섹션: 히어로(로고·태그라인·프로그램 링크 — 모바일 ≤600px은 작은 글씨·밑줄 없음) · **About** · **Piano**(+수강료 $37/30분~, 패키지 10%) · **Art**(+수강료 $37/회, 재료비 정책) · **One Day Art Workshops**(요일 스트립 목/토/일, 운영 안내 dl, 디파짓 이메일) · **Visit**(지도+주소) · **Contact**(Instagram·이메일 + 폼) · 푸터(로고·주소·Instagram·이메일).
 - 피아노·미술 긴 설명은 `<details>` "Read more"(모바일 접힘, 데스크톱 JS로 펼침).
 - **플로팅 하단 메뉴** 6항목(About·Piano·Art·Workshop·Visit·Contact): 히어로 지나면 등장(`inert` 토글), 스크롤스파이 = CSS `scroll-target-group` + `:target-current`(Chrome 140+), 그 외 IntersectionObserver 폴백, `aria-current` 동기화, 활성 항목 자동 가운데 정렬.
 - **문의 폼**(Web3Forms `https://api.web3forms.com/submit`, 숨은 `access_key` 필드 — 공개용 키라 소스 노출 OK, 선생님 Gmail로 전송, 무료 월 250건. 2026-12-08 Formsubmit 장애로 교체):
