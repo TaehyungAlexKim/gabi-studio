@@ -647,10 +647,10 @@
         </div>
 
         <form id="contact-form" aria-labelledby="contact-h">
-          <input type="hidden" name="_subject" id="f-subject" value="New lesson inquiry (Gabi Studio Music & Art)" />
-          <input type="hidden" name="_template" value="table" />
-          <input type="hidden" name="_captcha" value="false" />
-          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <input type="hidden" name="access_key" value="4b6b8217-9ce9-47bf-a8cf-f5b7fb69dd0b" />
+          <input type="hidden" name="subject" id="f-subject" value="New lesson inquiry (Gabi Studio Music & Art)" />
+          <input type="hidden" name="from_name" value="Gabi Studio website" />
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <p class="req-note"><span class="req" aria-hidden="true">*</span> <span class="en">Required</span><span class="ko">필수 항목</span></p>
 
           <fieldset>
@@ -913,7 +913,7 @@
     form.addEventListener('input', e => syncAria(e.target));
     form.addEventListener('invalid', e => syncAria(e.target), true);
 
-    /* ---------- submit (Formsubmit AJAX alias — no address in the form code) ---------- */
+    /* ---------- submit (Web3Forms — access key is public by design; no address in the form code) ---------- */
     const statusEl = document.getElementById('form-status');
     const btn = document.getElementById('submit-btn');
     const MSG = {
@@ -928,7 +928,7 @@
       statusEl.textContent = MSG.sending[curLang()];
       btn.disabled = true;
       try {
-        const res = await fetch('https://formsubmit.co/ajax/dc8822359e8161279e6a2414f2114f51', {
+        const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: { 'Accept': 'application/json' },
           body: new FormData(form),
