@@ -1,6 +1,6 @@
 # Gabi Studio — 프로젝트 작업 환경 (gabi-studio)
 
-피아노·미술 스튜디오 **모바일 원페이지**. 바이올린(alice-violin)과 같은 "생활코딩" 레시피 — 정적 HTML + 무료 서비스, 최소 유지보수, 비용 민감. (가치관: nas-admin 메모리 `values-appropriate-tech`.)
+피아노·미술 스튜디오 **모바일 원페이지**. 바이올린(alice-violin)과 같은 "생활코딩" 레시피 — 정적 HTML + 무료 서비스, 최소 유지보수, 비용 민감.
 
 > **새 세션(Claude)에게**: 이 파일은 워크스페이스 열 때 자동 로드됩니다. 여기가 출처지만, 사이트 내용은 항상 `index.html`이 최종 기준입니다. 업무 세션 지시서: `~/nas-admin/sessions/gabi-studio.md`.
 > 최종 현행화: 2026-11-30.
@@ -17,7 +17,7 @@
 | repo | `TaehyungAlexKim/gabi-studio` (**PUBLIC**) |
 | 호스팅 | GitHub Pages (main/root). **배포 = `git push`** → push 전 사용자 확인 |
 | DNS | Cloudflare (NS: jerry/jocelyn). `www` CNAME → `taehyungalexkim.github.io` |
-| 커밋 트레일러 | `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` |
+| 커밋 트레일러 | `Co-Authored-By: Claude <현재 세션 모델> <noreply@anthropic.com>` |
 
 ⚠️ **PUBLIC repo — 비밀·토큰 커밋 금지. 이메일·연락처 평문 노출은 사용자가 명시적으로 결정한 경우만.** (nas-admin(private)과 별개.)
 
